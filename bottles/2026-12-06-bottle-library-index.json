@@ -748,6 +748,20 @@
    "perfume": "E for Men",
    "house": "Clive Christian",
    "fragrantica_id": 47346
+  },
+  {
+   "file": "milestone-no-1-in-1972-supplied.jpg",
+   "perfume": "No. 1 in 1972 (Royal Collection)",
+   "house": "Milestone Perfumes",
+   "fragrantica_id": null,
+   "note": "photo supplied by owner"
+  },
+  {
+   "file": "niche-emarati-classic-stone-supplied.jpg",
+   "perfume": "Classic Stone",
+   "house": "Niche Emarati",
+   "fragrantica_id": null,
+   "note": "photo supplied by owner; base cropped in source"
   }
  ],
  "type_only_no_image": [
@@ -756,9 +770,7 @@
   "Klone Scents: Aventus Absolut",
   "Klone Scents: Oud Satin Mood",
   "Klone Scents: Santal 33",
-  "Klone Scents: 1861 Naxos",
-  "Milestone Perfumes: No. 1 in 1972 (Royal Collection)",
-  "Niche Emarati: Classic Stone"
+  "Klone Scents: 1861 Naxos"
  ],
  "to_check": [
   "Dior Homme Intense (2011 bottle assumed)",
