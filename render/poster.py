@@ -30,6 +30,7 @@ page = f'''<html><body style="margin:0;width:1080px;height:1350px;background:rad
 <div style="position:absolute;top:1205px;width:100%;font-size:34px">HIGH {e(a.hi)}° &bull; LOW {e(a.lo)}°F</div>
 <div style="position:absolute;top:1255px;width:100%;font-size:22px;letter-spacing:4px;opacity:.8">LITTLE ELM, TX</div>
 <img src="file://{thumb}" style="position:absolute;right:56px;top:1130px;width:130px;height:130px">
+<img src="file://{os.path.join(HERE,'assets','logo-badge.png')}" style="position:absolute;right:52px;top:30px;width:128px;height:128px">
 </body></html>'''
 tmp = a.out + '.html'
 open(tmp,'w').write(page)

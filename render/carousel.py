@@ -10,7 +10,7 @@ a = ap.parse_args()
 e = html.escape
 BG = "background:radial-gradient(circle at 50% 45%,#1a1ab0 0%,#101080 45%,#0A0A5A 100%)"
 def card(path, inner):
-    h = f'<html><body style="margin:0;width:1080px;height:1350px;{BG};font-family:Poppins,Arial,sans-serif;color:#fff;text-align:center;position:relative;overflow:hidden">{inner}</body></html>'
+    h = f'<html><body style="margin:0;width:1080px;height:1350px;{BG};font-family:Poppins,Arial,sans-serif;color:#fff;text-align:center;position:relative;overflow:hidden">{inner}<img src="file://{os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','logo-badge.png')}" style="position:absolute;right:52px;top:30px;width:128px;height:128px"></body></html>'
     open(path + '.html', 'w').write(h)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350})

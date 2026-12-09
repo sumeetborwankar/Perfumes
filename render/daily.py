@@ -12,6 +12,7 @@ ALIASES = {'louisvuitton': 'lv', 'yvessaintlaurent': 'ysl', 'jeanpaulgaultier': 
 def house_ok(x, y):
     x, y = norm(x), norm(y); x = ALIASES.get(x, x); y = ALIASES.get(y, y)
     return x == y or x in y or y in x
+LOGO = os.path.join(HERE, 'assets', 'logo-badge.png')
 DISP = {'MFK': 'Maison Francis Kurkdjian', 'LV': 'Louis Vuitton', 'JPG': 'Jean Paul Gaultier', 'YSL': 'Yves Saint Laurent'}
 idx = json.load(open(os.path.join(ROOT, 'bottles', '2026-12-06-bottle-library-index.json')))['images']
 def cutout(perfume, house):
@@ -31,17 +32,18 @@ with sync_playwright() as p:
     for k in range(a.count):
         pid = (nid - 1 + k) % 30 + 1; po = posts[pid]; dt = start + datetime.timedelta(days=k)
         cut = cutout(po['perfume'], po['house']); assert cut, f"no cutout for {po['perfume']}"
-        im = Image.open(cut); w, h = im.size; s = min(680 / w, 640 / h); W, H = int(w * s), int(h * s)
+        im = Image.open(cut); w, h = im.size; s = min(680 / w, 590 / h); W, H = int(w * s), int(h * s)
         hl = len(po['hook']); hp = 84 if hl <= 24 else 70 if hl <= 34 else 58
         name = po['perfume']; npx = 56 if len(name) <= 18 else 46 if len(name) <= 26 else 38
         page = f'''<html><body style="margin:0;width:1080px;height:1350px;background:radial-gradient(circle at 50% 50%,#1a1ab0 0%,#101080 45%,#0A0A5A 100%);font-family:Poppins,Arial,sans-serif;color:#fff;text-align:center;position:relative;overflow:hidden">
 <div style="position:absolute;top:56px;width:100%;letter-spacing:12px;font-size:26px;color:#D8B982">HYDEXX PERFUMES</div>
-<div style="position:absolute;top:120px;width:100%;padding:0 70px;box-sizing:border-box;font-size:{hp}px;font-weight:800;line-height:1.08">{e(po['hook'])}</div>
-<div style="position:absolute;top:360px;width:100%;padding:0 90px;box-sizing:border-box;font-size:34px;color:#D8B982;line-height:1.25">{e(po['sub'])}</div>
-<img src="file://{cut}" style="position:absolute;left:{(1080-W)//2}px;top:{440+(640-H)//2}px;width:{W}px;height:{H}px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))">
+<div style="position:absolute;top:195px;width:100%;padding:0 70px;box-sizing:border-box;font-size:{hp}px;font-weight:800;line-height:1.08">{e(po['hook'])}</div>
+<div style="position:absolute;top:410px;width:100%;padding:0 90px;box-sizing:border-box;font-size:34px;color:#D8B982;line-height:1.25">{e(po['sub'])}</div>
+<img src="file://{cut}" style="position:absolute;left:{(1080-W)//2}px;top:{500+(600-H)//2}px;width:{W}px;height:{H}px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))">
 <div style="position:absolute;top:1160px;width:100%;font-size:{npx}px;font-weight:800;padding:0 60px;box-sizing:border-box;line-height:1.1">{e(name)}</div>
 <div style="position:absolute;top:1232px;width:100%;font-size:26px;letter-spacing:7px;color:#D8B982">{e(DISP.get(po['house'], po['house']).upper())}</div>
 <div style="position:absolute;top:1290px;width:100%;font-size:20px;letter-spacing:4px;opacity:.75">PERFUME TALK &bull; @HYDEXXPERFUMES</div>
+<img src="file://{LOGO}" style="position:absolute;right:52px;top:30px;width:128px;height:128px">
 </body></html>'''
         out = os.path.join(a.out, f"{dt.isoformat()}-daily-{pid:02d}-{norm(name)[:20]}.png")
         t = out + '.html'; open(t, 'w').write(page); pg.goto('file://' + os.path.abspath(t)); pg.wait_for_timeout(300); pg.screenshot(path=out); os.remove(t)
