@@ -57,13 +57,13 @@ for k, t in cap.items():
     if '—' in t or '–' in t or ' -- ' in t: fail(f'{k}: dash used (no em or en dashes)')
     if t.count('!') > 1: fail(f'{k}: more than one exclamation mark')
     if re.search(r'\b(certainly|absolutely|of course)\b[!,]', low): fail(f'{k}: assistant-style opener')
-fb, ig, fc = cap['fb_recap'], cap['ig_caption'], cap['ig_first_comment']
+fb, ig, fc = cap['fb_recap'], cap['ig_caption'], cap.get('ig_first_comment','')
 if len(re.findall(r'#\w+', fb)) > 4: fail('fb_recap: more than 4 hashtags')
-if len(re.findall(r'#\w+', ig)) > 0: fail('ig_caption: hashtags belong in the first comment')
-if not 3 <= len(re.findall(r'#\w+', fc)) <= 8: fail('ig_first_comment: use 3 to 8 hashtags')
+if not 3 <= len(re.findall(r'#\w+', ig)) <= 8: fail('ig_caption: end with 3 to 8 hashtags (free Buffer plan has no first comment)')
+pass  # first comment not available on free plan
 if len(ig) > 2000: fail('ig_caption too long')
 if not re.search(r'perfume|fragrance|cologne|scent', ig.split('\n')[0].lower()): fail('ig_caption: first line needs a search keyword (perfume, fragrance, cologne or scent)')
-if not ig.rstrip().endswith('?'): fail('ig_caption: should end on a question')
+if not re.sub(r'(\s*#\w+)+\s*$','',ig).rstrip().endswith('?'): fail('ig_caption: should end on a question')
 if '?' not in fb: fail('fb_recap: should ask a question')
 # --- public URLs
 if a.urls:

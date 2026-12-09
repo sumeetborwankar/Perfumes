@@ -28,9 +28,9 @@ def feather(src,dst,f=110):
 for i,pth in enumerate(a.posters):
     fp=os.path.join(tmp,f'f{i}.png'); feather(pth,fp); pth=fp
     o=os.path.join(tmp,f'd{i}.mp4'); frames=int(D_DAY*30)
-    run(['-framerate','30','-loop','1','-t',str(D_DAY),'-i',bg,'-framerate','30','-loop','1','-t',str(D_DAY),'-i',pth,'-filter_complex',
-     f"[1:v]scale=1620:2025,zoompan=z='1+0.07*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1350:fps=30[p];[0:v][p]overlay=0:285:format=auto,fps=30,format=yuv420p",
-     '-c:v','libx264','-preset','veryfast','-crf','20',o]); clips.append((o,D_DAY))
+    run(['-framerate','30','-loop','1','-t',str(D_DAY),'-i',bg,'-i',pth,'-filter_complex',
+     f"[1:v]scale=1620:2025,zoompan=z='1+0.07*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames+2}:s=1080x1350:fps=30[p];[0:v][p]overlay=0:285:format=auto,fps=30,format=yuv420p",
+     '-t',str(D_DAY),'-c:v','libx264','-preset','veryfast','-crf','20',o]); clips.append((o,D_DAY))
 o=os.path.join(tmp,'end.mp4'); still(end,o,D_END); clips.append((o,D_END))
 # xfade chain
 inp=[];fc='';off=0;prev='0:v'
