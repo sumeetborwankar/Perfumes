@@ -40,14 +40,12 @@ for d in days:
     subprocess.run(cmd, check=True)
     posters.append(out); man['days'].append({**d, 'day': dow, 'poster': out, 'bottle': 'hand-photo' if photo else 'photo' if cut else 'type-only', 'bottle_note': why})
     print(dow, d['perfume'], '->', 'hand-photo' if photo else 'photo' if cut else 'type-only (' + why + ')', flush=True)
-wav = os.path.join(a.out, f'{a.run_date}-reel-music.wav')
-subprocess.run([sys.executable, os.path.join(HERE, 'music2.py'), wav], check=True)
 reel = os.path.join(a.out, f'{a.run_date}-weekly-reel.mp4')
-rp = subprocess.Popen([sys.executable, os.path.join(HERE, 'reel.py'), '--posters', *posters, '--hook', week['reel_hook'], '--end', week['reel_end'], '--music', wav, '--out', reel])
+rp = subprocess.Popen([sys.executable, os.path.join(HERE, 'reel.py'), '--posters', *posters, '--hook', week['reel_hook'], '--end', week['reel_end'], '--out', reel])
 ws = datetime.date.fromisoformat(week['week_start'])
 car = subprocess.run([sys.executable, os.path.join(HERE, 'carousel.py'), '--posters', *posters, '--week-label', 'Week of ' + ws.strftime('%b %-d'), '--hook', week['ig_cover_hook'],
                       '--closing', week['ig_closing'], '--outdir', a.out, '--prefix', a.run_date], check=True, capture_output=True, text=True).stdout.split()
 assert rp.wait() == 0, 'reel render failed'
-man['files'] = {'posters': posters, 'carousel': car, 'reel': reel, 'music': wav}
+man['files'] = {'posters': posters, 'carousel': car, 'reel': reel}
 json.dump(man, open(os.path.join(a.out, 'manifest.json'), 'w'), indent=1, ensure_ascii=False)
 print('manifest written:', os.path.join(a.out, 'manifest.json'))

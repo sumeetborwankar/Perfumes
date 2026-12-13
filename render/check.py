@@ -36,13 +36,10 @@ else:
     pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', r], capture_output=True, text=True).stdout)
     v = [s for s in pr['streams'] if s['codec_type'] == 'video']; au = [s for s in pr['streams'] if s['codec_type'] == 'audio']
     if not v or (v[0]['width'], v[0]['height']) != (1080, 1920) or v[0]['codec_name'] != 'h264': fail('reel must be 1080x1920 h264')
-    if not au: fail('reel has no audio')
+    if au: fail('reel must be silent (no music, added in the app)')
     dur = float(pr['format']['duration'])
     if not 18 <= dur <= 30: fail(f'reel duration {dur:.1f}s outside 18 to 30')
     if os.path.getsize(r) > 100e6: fail('reel over 100 MB')
-    vd = subprocess.run(['ffmpeg', '-i', r, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    m = re.search(r'mean_volume: (-?[\d.]+)', vd)
-    if m and float(m.group(1)) < -30: fail('reel audio nearly silent')
 # --- writing rules (Sumeet's anti-AI guide)
 BANNED = ['delve', 'nuanced', 'nuance', 'tapestry', 'unpack', 'dive deep', 'deep dive', 'explore', 'navigate', 'leverage', 'robust', 'holistic', 'synergy', 'synergistic',
  'paradigm shift', 'seamlessly', 'transformative', 'game-changer', 'game-changing', 'cutting-edge', 'groundbreaking', 'revolutionize', 'empower', 'empowering', 'foster',

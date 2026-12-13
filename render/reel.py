@@ -1,8 +1,8 @@
-"""Hydexx weekly reel. Usage: reel.py --posters p1.png ... p7.png --hook "text" --end "text" --music m.wav --out reel.mp4"""
+"""Hydexx weekly reel. Usage: reel.py --posters p1.png ... p7.png --hook "text" --end "text" --out reel.mp4  (silent: no music, creator adds it in the app)"""
 import argparse, os, subprocess, tempfile
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser(); ap.add_argument('--posters',nargs=7,required=True); ap.add_argument('--hook',required=True)
-ap.add_argument('--end',required=True); ap.add_argument('--music',required=True); ap.add_argument('--out',required=True); a=ap.parse_args()
+ap.add_argument('--end',required=True); ap.add_argument('--out',required=True); a=ap.parse_args()
 BG="background:radial-gradient(circle at 50% 45%,#1a1ab0 0%,#101080 45%,#0A0A5A 100%)"
 def card(path,inner):
     h=f'<html><body style="margin:0;width:1080px;height:1920px;{BG};font-family:Poppins,Arial,sans-serif;color:#fff;text-align:center;position:relative;overflow:hidden">{inner}</body></html>'
@@ -40,5 +40,5 @@ for k in range(1,len(clips)):
     fc+=f"[{prev}][{k}:v]xfade=transition=fade:duration={X}:offset={off:.2f}[{out}];"; prev=out
 total=sum(d for _,d in clips)-X*(len(clips)-1)
 fc=fc.rstrip(';')
-run(inp+['-i',a.music,'-filter_complex',fc,'-map',f'[{prev}]','-map',f'{len(clips)}:a','-af',f'afade=t=out:st={total-1.5:.2f}:d=1.5','-t',f'{total:.2f}','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',a.out])
+run(inp+['-filter_complex',fc,'-map',f'[{prev}]','-t',f'{total:.2f}','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-an','-movflags','+faststart',a.out])
 print('seconds',round(total,1))
