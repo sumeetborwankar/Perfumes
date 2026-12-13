@@ -6,12 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 for k in ['perfume','house','day','date','hi','lo','verdict','out']: ap.add_argument('--'+k, required=True)
 ap.add_argument('--cutout', default='')
+ap.add_argument('--photo', default='')
 a = ap.parse_args()
 e = lambda s: html.escape(s)
 thumb = os.path.join(HERE,'assets','1f44d.svg' if a.verdict=='up' else '1f44e.svg')
 name_len = len(a.perfume)
 name_px = 84 if name_len<=12 else 68 if name_len<=18 else 54 if name_len<=26 else 44
-if a.cutout:
+if a.photo:
+    middle = f'<div style="position:absolute;left:130px;top:335px;width:820px;height:670px;border-radius:26px;border:4px solid #D8B982;box-shadow:0 30px 50px rgba(0,0,0,.55);overflow:hidden;background:url(file://{os.path.abspath(a.photo)}) center/cover no-repeat"></div>'
+    name_top, house_top = 1030, 1128
+elif a.cutout:
     im = Image.open(a.cutout); w,h = im.size
     box_w, box_h = 700, 640
     s = min(box_w/w, box_h/h); W,H = int(w*s), int(h*s)

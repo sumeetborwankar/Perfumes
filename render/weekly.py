@@ -14,6 +14,10 @@ ALIASES = {'louisvuitton': 'lv', 'yvessaintlaurent': 'ysl', 'jeanpaulgaultier': 
 def house_ok(a, b):
     a, b = norm(a), norm(b); a = ALIASES.get(a, a); b = ALIASES.get(b, b)
     return a == b or a in b or b in a
+import glob
+def hand_photo(perfume):
+    g = sorted(glob.glob(os.path.join(ROOT, 'bottles', 'hand', '*-hand-' + norm(perfume) + '.jpg')))
+    return g[-1] if g else None
 def resolve(perfume, house):
     for u in unver:
         if norm(u['house']) in norm(house) and norm(u['perfume']) in norm(perfume): return None, 'unverified: ' + u['reason']
@@ -27,13 +31,15 @@ posters = []; man = {'run_date': a.run_date, 'week_start': week['week_start'], '
 for d in days:
     dt = datetime.date.fromisoformat(d['date']); dow = dt.strftime('%A'); slug = norm(d['perfume'])[:24]
     out = os.path.join(a.out, f"{a.run_date}-poster-{dow[:3].lower()}-{slug}.png")
-    cut, why = resolve(d['perfume'], d['house'])
+    photo = hand_photo(d['perfume'])
+    cut, why = (None, 'hand-held photo') if photo else resolve(d['perfume'], d['house'])
     cmd = [sys.executable, os.path.join(HERE, 'poster.py'), '--perfume', d['perfume'], '--house', d['house'], '--day', dow, '--date', dt.strftime('%b %-d'),
            '--hi', str(d['hi']), '--lo', str(d['lo']), '--verdict', d['verdict'], '--out', out]
-    if cut: cmd += ['--cutout', cut]
+    if photo: cmd += ['--photo', photo]
+    elif cut: cmd += ['--cutout', cut]
     subprocess.run(cmd, check=True)
-    posters.append(out); man['days'].append({**d, 'day': dow, 'poster': out, 'bottle': 'photo' if cut else 'type-only', 'bottle_note': why})
-    print(dow, d['perfume'], '->', 'photo' if cut else 'type-only (' + why + ')', flush=True)
+    posters.append(out); man['days'].append({**d, 'day': dow, 'poster': out, 'bottle': 'hand-photo' if photo else 'photo' if cut else 'type-only', 'bottle_note': why})
+    print(dow, d['perfume'], '->', 'hand-photo' if photo else 'photo' if cut else 'type-only (' + why + ')', flush=True)
 wav = os.path.join(a.out, f'{a.run_date}-reel-music.wav')
 subprocess.run([sys.executable, os.path.join(HERE, 'music2.py'), wav], check=True)
 reel = os.path.join(a.out, f'{a.run_date}-weekly-reel.mp4')

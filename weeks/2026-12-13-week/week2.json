@@ -1,0 +1,65 @@
+{
+ "week_start": "2026-12-07",
+ "days": [
+  {
+   "date": "2026-12-07",
+   "perfume": "Eros Flame",
+   "house": "Versace",
+   "hi": 52,
+   "lo": 35,
+   "verdict": "up"
+  },
+  {
+   "date": "2026-12-08",
+   "perfume": "1872 Masculine",
+   "house": "Clive Christian",
+   "hi": 56,
+   "lo": 38,
+   "verdict": "up"
+  },
+  {
+   "date": "2026-12-09",
+   "perfume": "Terre d'Hermès",
+   "house": "Hermès",
+   "hi": 60,
+   "lo": 46,
+   "verdict": "down"
+  },
+  {
+   "date": "2026-12-10",
+   "perfume": "Memoir Man",
+   "house": "Amouage",
+   "hi": 62,
+   "lo": 40,
+   "verdict": "down"
+  },
+  {
+   "date": "2026-12-11",
+   "perfume": "Hawas Black",
+   "house": "Rasasi",
+   "hi": 68,
+   "lo": 41,
+   "verdict": "up"
+  },
+  {
+   "date": "2026-12-12",
+   "perfume": "Deja Vu Anemoia",
+   "house": "Yusufbhai",
+   "hi": 73,
+   "lo": 43,
+   "verdict": "up"
+  },
+  {
+   "date": "2026-12-13",
+   "perfume": "The Lion's Club (Rugir)",
+   "house": "Armaf",
+   "hi": 52,
+   "lo": 35,
+   "verdict": "up"
+  }
+ ],
+ "reel_hook": "Seven mornings.<br>Two skips.",
+ "reel_end": "Which one would you have worn?",
+ "ig_cover_hook": "Seven mornings.<br>Two skips.",
+ "ig_closing": "Which one would you have worn Saturday?"
+}

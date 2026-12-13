@@ -1,0 +1,114 @@
+{
+ "run_date": "2026-12-13",
+ "week_start": "2026-12-07",
+ "days": [
+  {
+   "date": "2026-12-07",
+   "perfume": "Eros Flame",
+   "house": "Versace",
+   "hi": 52,
+   "lo": 35,
+   "verdict": "up",
+   "day": "Monday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-mon-erosflame.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-08",
+   "perfume": "1872 Masculine",
+   "house": "Clive Christian",
+   "hi": 56,
+   "lo": 38,
+   "verdict": "up",
+   "day": "Tuesday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-tue-1872masculine.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-09",
+   "perfume": "Terre d'Hermès",
+   "house": "Hermès",
+   "hi": 60,
+   "lo": 46,
+   "verdict": "down",
+   "day": "Wednesday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-wed-terredhermes.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-10",
+   "perfume": "Memoir Man",
+   "house": "Amouage",
+   "hi": 62,
+   "lo": 40,
+   "verdict": "down",
+   "day": "Thursday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-thu-memoirman.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-11",
+   "perfume": "Hawas Black",
+   "house": "Rasasi",
+   "hi": 68,
+   "lo": 41,
+   "verdict": "up",
+   "day": "Friday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-fri-hawasblack.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-12",
+   "perfume": "Deja Vu Anemoia",
+   "house": "Yusufbhai",
+   "hi": 73,
+   "lo": 43,
+   "verdict": "up",
+   "day": "Saturday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-sat-dejavuanemoia.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-13",
+   "perfume": "The Lion's Club (Rugir)",
+   "house": "Armaf",
+   "hi": 52,
+   "lo": 35,
+   "verdict": "up",
+   "day": "Sunday",
+   "poster": "/home/claude/work/dry-run-w4/2026-12-13-poster-sun-thelionsclubrugir.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  }
+ ],
+ "files": {
+  "posters": [
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-mon-erosflame.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-tue-1872masculine.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-wed-terredhermes.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-thu-memoirman.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-fri-hawasblack.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-sat-dejavuanemoia.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-poster-sun-thelionsclubrugir.png"
+  ],
+  "carousel": [
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-01-cover.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-02-mon-erosflame.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-03-tue-1872masculine.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-04-wed-terredhermes.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-05-thu-memoirman.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-06-fri-hawasblack.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-07-sat-dejavuanemoia.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-08-sun-thelionsclubrugir.png",
+   "/home/claude/work/dry-run-w4/2026-12-13-carousel-09-closing.png"
+  ],
+  "reel": "/home/claude/work/dry-run-w4/2026-12-13-weekly-reel.mp4",
+  "music": "/home/claude/work/dry-run-w4/2026-12-13-reel-music.wav"
+ }
+}
