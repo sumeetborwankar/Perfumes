@@ -2,7 +2,7 @@
 import argparse, os, subprocess, tempfile
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser(); ap.add_argument('--posters',nargs=7,required=True); ap.add_argument('--hook',required=True)
-ap.add_argument('--end',required=True); ap.add_argument('--out',required=True); a=ap.parse_args()
+ap.add_argument('--end',required=True); ap.add_argument('--out',required=True); ap.add_argument('--lines',nargs=7,default=None); a=ap.parse_args()
 BG="background:radial-gradient(circle at 50% 45%,#1a1ab0 0%,#101080 45%,#0A0A5A 100%)"
 def card(path,inner):
     h=f'<html><body style="margin:0;width:1080px;height:1920px;{BG};font-family:Poppins,Arial,sans-serif;color:#fff;text-align:center;position:relative;overflow:hidden">{inner}</body></html>'
@@ -28,7 +28,10 @@ def feather(src,dst,f=110):
 for i,pth in enumerate(a.posters):
     fp=os.path.join(tmp,f'f{i}.png'); feather(pth,fp); pth=fp
     o=os.path.join(tmp,f'd{i}.mp4'); frames=int(D_DAY*30)
-    run(['-framerate','30','-loop','1','-t',str(D_DAY),'-i',bg,'-i',pth,'-filter_complex',
+    bgi=bg
+    if a.lines:
+        bgi=os.path.join(tmp,f'bg{i}.png'); card(bgi,f'<div style="position:absolute;top:1672px;width:100%;font-size:54px;font-weight:800;line-height:1.15;padding:0 70px;box-sizing:border-box">{a.lines[i]}</div>')
+    run(['-framerate','30','-loop','1','-t',str(D_DAY),'-i',bgi,'-i',pth,'-filter_complex',
      f"[1:v]scale=1620:2025,zoompan=z='1+0.07*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames+2}:s=1080x1350:fps=30[p];[0:v][p]overlay=0:285:format=auto,fps=30,format=yuv420p",
      '-t',str(D_DAY),'-c:v','libx264','-preset','veryfast','-crf','20',o]); clips.append((o,D_DAY))
 o=os.path.join(tmp,'end.mp4'); still(end,o,D_END); clips.append((o,D_END))
