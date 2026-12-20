@@ -1,0 +1,113 @@
+{
+ "run_date": "2026-12-20",
+ "week_start": "2026-12-14",
+ "days": [
+  {
+   "date": "2026-12-14",
+   "perfume": "Stronger With You Intensely",
+   "house": "Emporio Armani",
+   "hi": 51,
+   "lo": 38,
+   "verdict": "up",
+   "day": "Monday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-mon-strongerwithyouintensely.png",
+   "bottle": "photo",
+   "bottle_note": "ok"
+  },
+  {
+   "date": "2026-12-15",
+   "perfume": "Le Male Le Parfum",
+   "house": "Jean Paul Gaultier",
+   "hi": 58,
+   "lo": 31,
+   "verdict": "up",
+   "day": "Tuesday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-tue-lemaleleparfum.png",
+   "bottle": "photo",
+   "bottle_note": "ok"
+  },
+  {
+   "date": "2026-12-16",
+   "perfume": "Burlington 1819",
+   "house": "Roja Parfums",
+   "hi": 67,
+   "lo": 39,
+   "verdict": "up",
+   "day": "Wednesday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-wed-burlington1819.png",
+   "bottle": "type-only",
+   "bottle_note": "no photo in library"
+  },
+  {
+   "date": "2026-12-17",
+   "perfume": "Hacivat",
+   "house": "Nishane",
+   "hi": 57,
+   "lo": 39,
+   "verdict": "up",
+   "day": "Thursday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-thu-hacivat.png",
+   "bottle": "type-only",
+   "bottle_note": "no photo in library"
+  },
+  {
+   "date": "2026-12-18",
+   "perfume": "Epic Man",
+   "house": "Amouage",
+   "hi": 61,
+   "lo": 35,
+   "verdict": "up",
+   "day": "Friday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-fri-epicman.png",
+   "bottle": "type-only",
+   "bottle_note": "no photo in library"
+  },
+  {
+   "date": "2026-12-19",
+   "perfume": "No. 1 Masculine",
+   "house": "Clive Christian",
+   "hi": 62,
+   "lo": 32,
+   "verdict": "up",
+   "day": "Saturday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-sat-no1masculine.png",
+   "bottle": "photo",
+   "bottle_note": "ok"
+  },
+  {
+   "date": "2026-12-20",
+   "perfume": "Elysium Pour Homme",
+   "house": "Roja Parfums",
+   "hi": 67,
+   "lo": 38,
+   "verdict": "up",
+   "day": "Sunday",
+   "poster": "weeks/2026-12-20-week/2026-12-20-poster-sun-elysiumpourhomme.png",
+   "bottle": "type-only",
+   "bottle_note": "no photo in library"
+  }
+ ],
+ "files": {
+  "posters": [
+   "weeks/2026-12-20-week/2026-12-20-poster-mon-strongerwithyouintensely.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-tue-lemaleleparfum.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-wed-burlington1819.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-thu-hacivat.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-fri-epicman.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-sat-no1masculine.png",
+   "weeks/2026-12-20-week/2026-12-20-poster-sun-elysiumpourhomme.png"
+  ],
+  "carousel": [
+   "weeks/2026-12-20-week/2026-12-20-carousel-01-cover.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-02-mon-strongerwithyouintensely.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-03-tue-lemaleleparfum.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-04-wed-burlington1819.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-05-thu-hacivat.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-06-fri-epicman.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-07-sat-no1masculine.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-08-sun-elysiumpourhomme.png",
+   "weeks/2026-12-20-week/2026-12-20-carousel-09-closing.png"
+  ],
+  "reel": "weeks/2026-12-20-week/2026-12-20-weekly-reel.mp4"
+ }
+}
