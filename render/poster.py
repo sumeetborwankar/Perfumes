@@ -7,6 +7,7 @@ ap = argparse.ArgumentParser()
 for k in ['perfume','house','day','date','hi','lo','verdict','out']: ap.add_argument('--'+k, required=True)
 ap.add_argument('--cutout', default='')
 ap.add_argument('--photo', default='')
+ap.add_argument('--note', default='')
 a = ap.parse_args()
 e = lambda s: html.escape(s)
 thumb = os.path.join(HERE,'assets','1f44d.svg' if a.verdict=='up' else '1f44e.svg')
@@ -32,7 +33,7 @@ page = f'''<html><body style="margin:0;width:1080px;height:1350px;background:rad
 <div style="position:absolute;top:{name_top}px;width:100%;font-size:{name_px}px;font-weight:800;padding:0 60px;box-sizing:border-box;line-height:1.1">{e(a.perfume)}</div>
 <div style="position:absolute;top:{house_top}px;width:100%;font-size:32px;letter-spacing:8px;color:#D8B982">{e(a.house.upper())}</div>
 <div style="position:absolute;top:1205px;width:100%;font-size:34px">HIGH {e(a.hi)}° &bull; LOW {e(a.lo)}°F</div>
-<div style="position:absolute;top:1255px;width:100%;font-size:22px;letter-spacing:4px;opacity:.8">LITTLE ELM, TX</div>
+<div style="position:absolute;top:1255px;width:100%;font-size:22px;letter-spacing:4px;opacity:.8">LITTLE ELM, TX{' &bull; ' + e(a.note) if a.note else ''}</div>
 <img src="file://{thumb}" style="position:absolute;right:56px;top:1130px;width:130px;height:130px">
 <img src="file://{os.path.join(HERE,'assets','logo-badge.png')}" style="position:absolute;right:52px;top:30px;width:128px;height:128px">
 </body></html>'''

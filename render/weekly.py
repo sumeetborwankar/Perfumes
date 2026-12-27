@@ -35,6 +35,7 @@ for d in days:
     cut, why = (None, 'hand-held photo') if photo else resolve(d['perfume'], d['house'])
     cmd = [sys.executable, os.path.join(HERE, 'poster.py'), '--perfume', d['perfume'], '--house', d['house'], '--day', dow, '--date', dt.strftime('%b %-d'),
            '--hi', str(d['hi']), '--lo', str(d['lo']), '--verdict', d['verdict'], '--out', out]
+    if d.get('note'): cmd += ['--note', d['note']]
     if photo: cmd += ['--photo', photo]
     elif cut: cmd += ['--cutout', cut]
     subprocess.run(cmd, check=True)

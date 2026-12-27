@@ -1,0 +1,114 @@
+{
+ "run_date": "2026-12-27",
+ "week_start": "2026-12-21",
+ "days": [
+  {
+   "date": "2026-12-21",
+   "perfume": "Shiyaaka Snow (Special Edition)",
+   "house": "Khadlaj",
+   "hi": 72,
+   "lo": 57,
+   "verdict": "up",
+   "day": "Monday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-mon-shiyaakasnowspecialediti.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-22",
+   "perfume": "Tropical Vibe",
+   "house": "Rayhaan",
+   "hi": 73,
+   "lo": 62,
+   "verdict": "up",
+   "day": "Tuesday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-tue-tropicalvibe.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-23",
+   "perfume": "Grand Soir",
+   "house": "Maison Francis Kurkdjian",
+   "hi": 62,
+   "lo": 33,
+   "verdict": "up",
+   "day": "Wednesday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-wed-grandsoir.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-24",
+   "perfume": "Ghost Spectre",
+   "house": "French Avenue",
+   "hi": 46,
+   "lo": 29,
+   "verdict": "up",
+   "day": "Thursday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-thu-ghostspectre.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-25",
+   "perfume": "Intense Cedrat Boise",
+   "house": "Mancera",
+   "hi": 61,
+   "lo": 29,
+   "verdict": "up",
+   "day": "Friday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-fri-intensecedratboise.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  },
+  {
+   "date": "2026-12-26",
+   "perfume": "Blue Talisman",
+   "house": "Ex Nihilo",
+   "hi": 72,
+   "lo": 44,
+   "verdict": "up",
+   "day": "Saturday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-sat-bluetalisman.png",
+   "bottle": "photo",
+   "bottle_note": "ok"
+  },
+  {
+   "date": "2026-12-27",
+   "perfume": "Art of Universe",
+   "house": "Lattafa Pride",
+   "hi": 57,
+   "lo": 33,
+   "verdict": "up",
+   "note": "FORECAST",
+   "day": "Sunday",
+   "poster": "weeks/2026-12-27-week/2026-12-27-poster-sun-artofuniverse.png",
+   "bottle": "hand-photo",
+   "bottle_note": "hand-held photo"
+  }
+ ],
+ "files": {
+  "posters": [
+   "weeks/2026-12-27-week/2026-12-27-poster-mon-shiyaakasnowspecialediti.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-tue-tropicalvibe.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-wed-grandsoir.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-thu-ghostspectre.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-fri-intensecedratboise.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-sat-bluetalisman.png",
+   "weeks/2026-12-27-week/2026-12-27-poster-sun-artofuniverse.png"
+  ],
+  "carousel": [
+   "weeks/2026-12-27-week/2026-12-27-carousel-01-cover.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-02-mon-shiyaakasnowspecialediti.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-03-tue-tropicalvibe.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-04-wed-grandsoir.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-05-thu-ghostspectre.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-06-fri-intensecedratboise.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-07-sat-bluetalisman.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-08-sun-artofuniverse.png",
+   "weeks/2026-12-27-week/2026-12-27-carousel-09-closing.png"
+  ],
+  "reel": "weeks/2026-12-27-week/2026-12-27-weekly-reel.mp4"
+ }
+}
